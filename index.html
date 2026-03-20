@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+    <style>
+        :root { --p: #ff4d6d; --s: #fff0f3; }
+        body { margin: 0; padding: 0; background: var(--s); font-family: 'Cairo', sans-serif; overflow-x: hidden; text-align: center; user-select: none; }
+        
+        .h { position: fixed; top: -20px; color: rgba(255, 77, 109, 0.3); font-size: 20px; z-index: -1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        #login { height: 100vh; display: flex; justify-content: center; align-items: center; position: fixed; width: 100%; top: 0; background: var(--s); z-index: 999; transition: opacity 0.5s; }
+        .box { background: #fff; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(255,77,109,0.2); width: 80%; max-width: 300px; }
+        input { width: 90%; padding: 12px; margin: 20px 0; border: none; border-bottom: 2px solid #eee; text-align: center; font-size: 18px; outline: none; }
+        button { background: var(--p); color: #fff; border: none; padding: 12px 40px; border-radius: 25px; cursor: pointer; font-family: 'Cairo'; width: 100%; font-size: 16px; }
+        #err { color: var(--p); font-size: 13px; margin-top: 15px; display: none; }
+
+        #content { display: none; padding: 50px 0; }
+        .section { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; margin-bottom: 180px; display: flex; flex-direction: column; align-items: center; }
+        .section.show { opacity: 1; transform: translateY(0); }
+
+        .card { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 25px; width: 85%; max-width: 350px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .big-d { background: var(--p); color: #fff; padding: 25px; border-radius: 25px; display: inline-block; margin: 15px 0; min-width: 120px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .unit { background: #fdf2f4; padding: 10px; border-radius: 12px; border: 1px solid #ffe5ec; }
+        .unit span { display: block; color: var(--p); font-weight: bold; font-size: 22px; }
+        
+        .new-quote { font-style: italic; color: #ff758f; margin-top: 25px; font-size: 16px; line-height: 1.6; font-weight: 600; }
+        .poem { font-family: 'Aref Ruqaa'; font-size: 24px; line-height: 1.8; color: #333; }
+        .wish { font-size: 18px; line-height: 1.8; color: #2d2d2d; text-align: justify; }
+
+        /* زر الرسائل العشوائية */
+        .msg-btn { background: white; color: var(--p); border: 2px solid var(--p); padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        #random-msg { margin-top: 15px; font-weight: 600; color: var(--p); min-height: 24px; }
+
+        /* فقرة الهز */
+        .shake-hint { font-size: 20px; color: var(--p); font-weight: bold; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .love-pop { position: absolute; color: var(--p); font-weight: bold; pointer-events: none; animation: pop 1s forwards; font-size: 14px; z-index: 1000; }
+        @keyframes pop { 0% { opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
+    </style>
+</head>
+<body onclick="popLove(event)">
+
+<audio id="myAudio" loop>
+    <source src="https://www.dropbox.com/scl/fi/mvk9oxem2bkr4lfqeh9zd/.mp3?rlkey=fxr86l9ls32lq3e15brrt2ukx&st=l85h9y0c&dl=1" type="audio/mpeg">
+</audio>
+
+<div id="login">
+    <div class="box">
+        <h2 style="color:var(--p); font-family:'Aref Ruqaa'; margin:0; font-size: 28px;">أهلاً بجميلتي ❤️</h2>
+        <p style="font-size:11px; color:#999;">كلمة السر هي ثمرة حبنا 🍼</p>
+        <input type="text" id="pw" placeholder="اكتبي الكلمة هنا">
+        <button onclick="go()">دخول 💖</button>
+        <div id="err">الكلمة خطأ يا عمري ❌</div>
+    </div>
+</div>
+
+<div id="content">
+    <div class="section">
+        <div class="card" style="background:transparent; box-shadow:none;">
+            <p style="color:var(--p); font-weight:bold;">بدأت الأغنية الآن... ❤️</p>
+        </div>
+        <div class="big-d">
+            <span id="d_all" style="font-size:60px; line-height: 1;">0</span>
+            <p style="margin:0; font-size:12px; letter-spacing:2px;">يوم من الحب</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card" style="background: #fff0f3; border: 2px dashed var(--p);">
+            <div class="shake-hint">هزي الجهاز 😘</div>
+            <p style="font-size: 12px; color: #888; margin-top: 10px;">(أو اضغطي هنا لمفاجأة)</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card">
+            <p style="color:#888; font-size:14px;">شكد صارلنا مع بعض؟</p>
+            <div class="grid">
+                <div class="unit"><span id="cy">0</span><label>سنة</label></div>
+                <div class="unit"><span id="cm">0</span><label>شهر</label></div>
+                <div class="unit"><span id="cd">0</span><label>يوم</label></div>
+            </div>
+            <div class="new-quote">
+                انت عيونك احلى من البدايات<br>ولان خزرني فد حبيت روحي<br>صحيح اني طموحي عيون الكبار<br>بس عيونك اكبر من طموحي
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card">
+            <div class="poem">إنّي لأنظر في الوجودِ بأسرهِ..<br>لأرى الوجوهَ، فلا أرى إلاّكِ..<br><br>قالوا ويخلقُ أربعينَ مُشابهاً..<br>من أربعينكِ لا أريدُ سِواكِ ❤️</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card">
+            <p style="margin:0; font-weight: bold; color: #333;">رسالة من قلبي لج..</p>
+            <div id="random-msg">اضغطي على الزر بالأسفل ✨</div>
+            <button class="msg-btn" onclick="showNewMsg()">رسالة جديدة ❤️</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card">
+            <div class="wish">كل عام وانتي اميرتي ، كل عام وانتي شمعة بيتي ، كل عام وانتي ام اطفالي، يارب يطول بعمرج ويخليج تارسة بيتنا ضوة ويجعل يومي قبل يومج ويحقق احلامج واحلامنة ويرجعج الي سالمة غانمة انتي وطفلنه يكل عافيتي وراحتي انتي .. احبج حيل ❤️</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const weddingDate = new Date("2024-11-04T00:00:00");
+    const msgs = [
+        "أنتي أجمل صدفة بحياتي ❤️",
+        "يا وجهٍ يرضي طموحي وابتساماتي 🌸",
+        "شكراً لأنكِ في عالمي.. يا كل عالمي 🌎",
+        "أحب عيونكِ التي لا يشبع منها نظر 👀",
+        "يا أغلى من روحي عليّ.. أحبج حيل 💍",
+        "ربي يحفظج إليّ ويخليج شمعة لبيتنا 🕯️",
+        "انتي طفلتي الأولى قبل لا يجي طفلنا 👶"
+    ];
+
+    function go() {
+        var p = document.getElementById("pw").value.trim();
+        if(p === "ايليا" || p === "إيليا") {
+            document.getElementById("myAudio").play();
+            document.getElementById("login").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("content").style.display = "block";
+                initScrollEffect();
+                startCounter();
+                initShake();
+            }, 500);
+        } else { document.getElementById("err").style.display = "block"; }
+    }
+
+    function showNewMsg() {
+        const text = document.getElementById('random-msg');
+        text.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+    }
+
+    function initShake() {
+        let lastX, lastY, lastZ;
+        let threshold = 15; // قوة الهزة
+
+        window.addEventListener('devicemotion', (e) => {
+            let acc = e.accelerationIncludingGravity;
+            if (!acc.x) return;
+
+            let deltaX = Math.abs(lastX - acc.x);
+            let deltaY = Math.abs(lastY - acc.y);
+            let deltaZ = Math.abs(lastZ - acc.z);
+
+            if ((deltaX > threshold && deltaY > threshold) || (deltaX > threshold && deltaZ > threshold)) {
+                burstHearts();
+            }
+
+            lastX = acc.x; lastY = acc.y; lastZ = acc.z;
+        });
+        // للهواتف التي لا تدعم الحساس، جعلنا الفقرة قابلة للضغط أيضاً
+        document.querySelector('.shake-hint').parentElement.onclick = burstHearts;
+    }
+
+    function burstHearts() {
+        for(let i=0; i<20; i++) {
+            setTimeout(createHeart, i * 50);
+        }
+    }
+
+    function createHeart() {
+        var h = document.createElement("div");
+        h.className = "h"; h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (Math.random() * 20 + 20) + "px";
+        h.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2000);
+    }
+
+    function startCounter() {
+        setInterval(function() {
+            var n = new Date();
+            var diff = n - weddingDate;
+            document.getElementById("d_all").innerText = Math.floor(diff / (1000*60*60*24));
+            var y = n.getFullYear() - weddingDate.getFullYear();
+            var m = n.getMonth() - weddingDate.getMonth();
+            var d = n.getDate() - weddingDate.getDate();
+            if(d<0) { m--; d+=30; }
+            if(m<0) { y--; m+=12; }
+            document.getElementById("cy").innerText = y;
+            document.getElementById("cm").innerText = m;
+            document.getElementById("cd").innerText = d;
+        }, 1000);
+    }
+
+    function initScrollEffect() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('show');
+                else entry.target.classList.remove('show');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.section').forEach(s => observer.observe(s));
+    }
+
+    setInterval(createHeart, 600);
+
+    function popLove(e) {
+        var s = document.createElement("span");
+        s.className = "love-pop"; s.innerText = "احبج";
+        s.style.left = e.pageX + "px"; s.style.top = e.pageY + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1000);
+    }
+</script>
+</body>
+</html>
